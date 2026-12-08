@@ -5,20 +5,7 @@
   **************************************************************************
   *
   * Copyright (c) 2025, Artery Technology, All rights reserved.
-  *
-  * The software Board Support Package (BSP) that is made available to
-  * download from Artery official website is the copyrighted work of Artery.
-  * Artery authorizes customers to use, copy, and distribute the BSP
-  * software and its related documentation for the purpose of design and
-  * development in conjunction with Artery microcontrollers. Use of the
-  * software is governed by this copyright notice and the following disclaimer.
-  *
-  * THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
-  * GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS,
-  * TO THE FULLEST EXTENT PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR
-  * STATUTORY OR OTHER WARRANTIES, GUARANTEES OR REPRESENTATIONS,
-  * INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
-  * FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  * SPDX-License-Identifier: Apache-2.0
   *
   **************************************************************************
   */
@@ -53,6 +40,7 @@ extern "C" {
 
 /* module define -------------------------------------------------------------*/
 #define CRM_MODULE_ENABLED
+#define CMP_MODULE_ENABLED
 #define TMR_MODULE_ENABLED
 #define ERTC_MODULE_ENABLED
 #define GPIO_MODULE_ENABLED
@@ -74,6 +62,9 @@ extern "C" {
 /* includes ------------------------------------------------------------------*/
 #ifdef CRM_MODULE_ENABLED
 #include "at32f421_crm.h"
+#endif
+#ifdef CMP_MODULE_ENABLED
+#include "at32f421_cmp.h"
 #endif
 #ifdef TMR_MODULE_ENABLED
 #include "at32f421_tmr.h"

@@ -196,24 +196,6 @@
             </field>
           </fields>
         </register>
-        <register>
-          <name>CTRL2</name>
-          <displayName>CTRL2</displayName>
-          <description>Power control and status register2
-          (PWC_CTRL2)</description>
-          <addressOffset>0x20</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>VREXLPEN</name>
-              <description>Voltage regulator extra low power mode enable</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
       </registers>
     </peripheral>
     <peripheral>
@@ -566,6 +548,12 @@
               <bitWidth>1</bitWidth>
             </field>
             <field>
+              <name>TMR1RST</name>
+              <description>TMR1 reset</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
               <name>SPI1RST</name>
               <description>SPI1 reset</description>
               <bitOffset>12</bitOffset>
@@ -735,7 +723,7 @@
           <resetValue>0x00000000</resetValue>
           <fields>
             <field>
-              <name>SYSCFGCMPEN</name>
+              <name>SCFGCMPEN</name>
               <description>Syscfg and comparator clock enable</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
@@ -5355,7 +5343,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit fresh select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -7366,6 +7354,23 @@
             </field>
           </fields>
         </register>
+        <register>
+          <name>RMP</name>
+          <displayName>RMP</displayName>
+          <description>TMR14 channel 1 input remap</description>
+          <addressOffset>0x50</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>TMR14_CH1_IRMP</name>
+              <description>TMR14 channel 1 input remap</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+          </fields>
+        </register>
       </registers>
     </peripheral>
     <peripheral>
@@ -7403,19 +7408,6 @@
               <name>PRBEN</name>
               <description>Period buffer enable</description>
               <bitOffset>7</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TWCMSEL</name>
-              <description>Two-way count mode
-              selection</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-            <field>
-              <name>OWCDIR</name>
-              <description>One-way count direction</description>
-              <bitOffset>4</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
             <field>
@@ -7485,7 +7477,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit fresh select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -8177,7 +8169,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit fresh select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -8821,7 +8813,7 @@
       <interrupt>
         <name>I2C1_EVT</name>
         <description>I2C1 event interrupt</description>
-        <value>31</value>
+        <value>23</value>
       </interrupt>
       <interrupt>
         <name>I2C1_ERR</name>
@@ -9261,7 +9253,7 @@
       <interrupt>
         <name>I2C2_EVT</name>
         <description>I2C2 event interrupt</description>
-        <value>33</value>
+        <value>24</value>
       </interrupt>
       <interrupt>
         <name>I2C2_ERR</name>
@@ -9282,7 +9274,7 @@
       <interrupt>
         <name>SPI1</name>
         <description>SPI1 global interrupt</description>
-        <value>35</value>
+        <value>25</value>
       </interrupt>
       <registers>
         <register>
@@ -9669,7 +9661,7 @@
       <interrupt>
         <name>SPI2</name>
         <description>SPI2 global interrupt</description>
-        <value>36</value>
+        <value>26</value>
       </interrupt>
     </peripheral>
     <peripheral>
@@ -10090,11 +10082,6 @@
         <size>0x400</size>
         <usage>registers</usage>
       </addressBlock>
-      <interrupt>
-        <name>ADC1_2</name>
-        <description>ADC1 and ADC2 global interrupt</description>
-        <value>18</value>
-      </interrupt>
       <registers>
         <register>
           <name>STS</name>
@@ -11152,7 +11139,7 @@
               <name>CDT</name>
               <description>Common Data</description>
               <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
+              <bitWidth>8</bitWidth>
             </field>
           </fields>
         </register>
@@ -11170,6 +11157,12 @@
               <description>Reset bit</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>POLY_SIZE</name>
+              <description>Polynomial size</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>2</bitWidth>
             </field>
             <field>
               <name>REVID</name>
@@ -11197,6 +11190,23 @@
             <field>
               <name>IDT</name>
               <description>Initial Data</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>POLY</name>
+          <displayName>POLY</displayName>
+          <description>Polynomial coefficient register</description>
+          <addressOffset>0x14</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x04C11DB7</resetValue>
+          <fields>
+            <field>
+              <name>POLY</name>
+              <description>polynomial coefficient</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
             </field>
